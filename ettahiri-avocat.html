@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdelaziz Ettahiri – Avocat à Tanger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN SYSTEM
+═══════════════════════════════════════════ */
+:root {
+  --black: #0B0B0B;
+  --gold: #C9A646;
+  --gold-light: #D9BA6A;
+  --gold-dark: #A88A30;
+  --white: #FFFFFF;
+  --off-white: #F5F3EE;
+  --grey: #8A8A8A;
+  --grey-light: #E8E6E0;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Jost', sans-serif;
+  --font-arabic: 'Scheherazade New', serif;
+  --nav-h: 80px;
+  --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ═══ RESET ═══ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+/* ═══ RTL ARABIC ═══ */
+html[lang="ar"] body {
+  font-family: var(--font-arabic);
+}
+html[lang="ar"] .nav-links { flex-direction: row-reverse; }
+html[lang="ar"] .hero-buttons { flex-direction: row-reverse; }
+html[lang="ar"] .trust-item { flex-direction: row-reverse; text-align: right; }
+html[lang="ar"] .contact-info-row { flex-direction: row-reverse; }
+html[lang="ar"] .footer-cols { flex-direction: row-reverse; }
+html[lang="ar"] .about-inner { flex-direction: row-reverse; }
+html[lang="ar"] .service-card { text-align: right; }
+html[lang="ar"] .nav-brand { letter-spacing: 0; }
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3 {
+  font-family: var(--font-arabic);
+  font-weight: 700;
+}
+html[lang="ar"] p, html[lang="ar"] span, html[lang="ar"] a, html[lang="ar"] button {
+  font-family: var(--font-arabic);
+}
+html[lang="ar"] .section-label { letter-spacing: 0; }
+html[lang="ar"] .nav-cta { letter-spacing: 0; }
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════ */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5vw;
+  transition: var(--transition);
+}
+.navbar.scrolled {
+  background: rgba(11,11,11,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(201,166,70,0.15);
+}
+.nav-brand {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--white);
+}
+.nav-brand span { color: var(--gold); }
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+  align-items: center;
+}
+.nav-links a {
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  transition: var(--transition);
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: var(--transition);
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { width: 100%; }
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.lang-switcher {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+}
+.lang-btn {
+  color: rgba(255,255,255,0.45);
+  font-weight: 400;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  transition: var(--transition);
+  padding: 2px 0;
+}
+.lang-btn.active { color: var(--gold); border-bottom: 1px solid var(--gold); }
+.lang-btn:hover { color: var(--white); }
+.lang-divider { color: rgba(255,255,255,0.2); font-size: 0.65rem; }
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.4rem;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 400;
+  transition: var(--transition);
+}
+.nav-cta:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+.hamburger span {
+  width: 24px; height: 1px;
+  background: var(--white);
+  display: block;
+  transition: var(--transition);
+}
+
+/* ═══════════════════════════════════════════
+   PAGES / SECTIONS SYSTEM
+═══════════════════════════════════════════ */
+.page {
+  display: none;
+  min-height: 100vh;
+  padding-top: var(--nav-h);
+  animation: fadeIn 0.5s ease;
+}
+.page.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ═══════════════════════════════════════════
+   HOME – HERO
+═══════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 5vw;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 60% at 70% 50%, rgba(201,166,70,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 80% at 20% 30%, rgba(201,166,70,0.03) 0%, transparent 60%),
+    #0B0B0B;
+}
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 79px,
+      rgba(201,166,70,0.04) 79px,
+      rgba(201,166,70,0.04) 80px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 79px,
+      rgba(201,166,70,0.03) 79px,
+      rgba(201,166,70,0.03) 80px
+    );
+}
+.hero-ornament {
+  position: absolute;
+  right: 8vw;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgba(201,166,70,0.12);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-ornament::before {
+  content: '';
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border: 1px solid rgba(201,166,70,0.08);
+  border-radius: 50%;
+}
+.hero-ornament::after {
+  content: '⚖';
+  font-size: 5rem;
+  color: rgba(201,166,70,0.15);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+}
+.hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: slideUp 0.8s ease 0.2s forwards;
+}
+.hero-label span {
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 400;
+}
+.hero-label::before, .hero-label::after {
+  content: '';
+  display: block;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.5;
+}
+.hero-label::before { width: 30px; }
+.hero-label::after { width: 30px; }
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.25em;
+  opacity: 0;
+  animation: slideUp 0.8s ease 0.35s forwards;
+}
+html[lang="ar"] .hero h1 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+.hero-subtitle {
+  font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+  color: rgba(255,255,255,0.55);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  margin-bottom: 3rem;
+  max-width: 480px;
+  opacity: 0;
+  animation: slideUp 0.8s ease 0.5s forwards;
+}
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: slideUp 0.8s ease 0.65s forwards;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 2.2rem;
+  background: var(--gold);
+  color: var(--black);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold-light);
+  transform: translateX(-100%);
+  transition: var(--transition);
+}
+.btn-primary:hover::before { transform: translateX(0); }
+.btn-primary span, .btn-primary svg { position: relative; z-index: 1; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(201,166,70,0.3); }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 2.2rem;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--white);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: var(--transition);
+}
+.btn-secondary:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-2px);
+}
+.btn-whatsapp {
+  background: #25D366;
+  color: var(--white);
+  border: none;
+}
+.btn-whatsapp::before { background: #20bc5c; }
+.btn-whatsapp:hover { box-shadow: 0 12px 30px rgba(37,211,102,0.3); }
+
+/* ═══ TRUST BAR ═══ */
+.trust-bar {
+  background: rgba(201,166,70,0.04);
+  border-top: 1px solid rgba(201,166,70,0.12);
+  border-bottom: 1px solid rgba(201,166,70,0.12);
+  padding: 3.5rem 5vw;
+}
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  max-width: 960px;
+  margin: 0 auto;
+}
+.trust-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+.trust-icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(201,166,70,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: var(--gold);
+}
+.trust-item h4 {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+.trust-item p {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.5);
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* ═══ SECTION COMMONS ═══ */
+.section { padding: 7rem 5vw; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-header { margin-bottom: 4rem; }
+.section-label {
+  display: inline-block;
+  font-size: 0.68rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  font-weight: 400;
+}
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 300;
+  line-height: 1.1;
+  max-width: 500px;
+}
+.section-title em { font-style: italic; color: var(--gold); }
+.section-line {
+  width: 50px;
+  height: 1px;
+  background: var(--gold);
+  margin-top: 1.5rem;
+  opacity: 0.6;
+}
+
+/* ═══ SCROLL ANIMATIONS ═══ */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ═══════════════════════════════════════════
+   SERVICES PAGE
+═══════════════════════════════════════════ */
+.services-page { background: var(--black); }
+.services-hero {
+  padding: 6rem 5vw 4rem;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(201,166,70,0.07) 0%, transparent 70%);
+  text-align: center;
+  border-bottom: 1px solid rgba(201,166,70,0.1);
+}
+.services-hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 300;
+  margin-bottom: 1rem;
+}
+.services-hero p {
+  color: rgba(255,255,255,0.5);
+  font-size: 1rem;
+  max-width: 500px;
+  margin: 0 auto;
+  font-weight: 300;
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5px;
+  background: rgba(201,166,70,0.08);
+  border: 1px solid rgba(201,166,70,0.08);
+}
+.service-card {
+  background: var(--black);
+  padding: 3rem;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  transition: var(--transition);
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+  transform-origin: left;
+}
+html[lang="ar"] .service-card::before { transform-origin: right; }
+.service-card:hover { background: rgba(201,166,70,0.03); }
+.service-card:hover::before { transform: scaleX(1); }
+.service-number {
+  font-family: var(--font-serif);
+  font-size: 4rem;
+  font-weight: 300;
+  color: rgba(201,166,70,0.08);
+  line-height: 1;
+  margin-bottom: 1.5rem;
+  font-style: italic;
+  display: block;
+}
+.service-icon {
+  font-size: 1.75rem;
+  margin-bottom: 1.25rem;
+  display: block;
+}
+.service-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 400;
+  margin-bottom: 0.75rem;
+  color: var(--white);
+  transition: var(--transition);
+}
+.service-card:hover h3 { color: var(--gold); }
+.service-card p {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.45);
+  font-weight: 300;
+  line-height: 1.8;
+  max-width: 340px;
+}
+.service-arrow {
+  margin-top: 2rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+html[lang="ar"] .service-arrow { transform: translateX(8px); }
+.service-card:hover .service-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ═══════════════════════════════════════════
+   ABOUT PAGE
+═══════════════════════════════════════════ */
+.about-page { background: var(--black); }
+.about-hero {
+  padding: 5rem 5vw 0;
+  background: radial-gradient(ellipse 60% 40% at 80% 20%, rgba(201,166,70,0.06) 0%, transparent 70%);
+}
+.about-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  gap: 6rem;
+  align-items: flex-start;
+  padding: 4rem 0 6rem;
+}
+.about-photo-col {
+  flex: 0 0 360px;
+}
+.about-photo-frame {
+  position: relative;
+  width: 360px;
+  height: 480px;
+  background: rgba(201,166,70,0.05);
+  border: 1px solid rgba(201,166,70,0.15);
+}
+.about-photo-frame::before {
+  content: '';
+  position: absolute;
+  top: 16px; left: 16px; right: -16px; bottom: -16px;
+  border: 1px solid rgba(201,166,70,0.08);
+  z-index: -1;
+}
+.photo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: rgba(201,166,70,0.3);
+}
+.photo-placeholder svg { width: 60px; height: 60px; }
+.photo-placeholder span {
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-family: var(--font-body);
+}
+.about-badge {
+  position: absolute;
+  bottom: -1px; right: -1px;
+  background: var(--gold);
+  color: var(--black);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+  font-family: var(--font-body);
+}
+.about-text-col { flex: 1; padding-top: 1rem; }
+.about-text-col .section-label { display: block; margin-bottom: 1rem; }
+.about-text-col h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+.about-text-col h1 em { font-style: italic; color: var(--gold); }
+.about-title-sub {
+  font-size: 0.82rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  margin-bottom: 2rem;
+  font-weight: 300;
+}
+.about-text-col p {
+  font-size: 0.92rem;
+  color: rgba(255,255,255,0.6);
+  font-weight: 300;
+  line-height: 2;
+  margin-bottom: 1.5rem;
+}
+.about-divider {
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.4;
+  margin: 2rem 0;
+}
+.about-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+.value-item {
+  border-left: 2px solid rgba(201,166,70,0.3);
+  padding-left: 1rem;
+}
+html[lang="ar"] .value-item {
+  border-left: none;
+  border-right: 2px solid rgba(201,166,70,0.3);
+  padding-left: 0;
+  padding-right: 1rem;
+}
+.value-item h4 {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 0.25rem;
+}
+.value-item p {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.4);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════════════════
+   CONTACT PAGE
+═══════════════════════════════════════════ */
+.contact-page { background: var(--black); }
+.contact-hero {
+  padding: 5rem 5vw 4rem;
+  background: radial-gradient(ellipse 50% 50% at 30% 0%, rgba(201,166,70,0.07) 0%, transparent 70%);
+  border-bottom: 1px solid rgba(201,166,70,0.1);
+}
+.contact-hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 300;
+  margin-bottom: 0.75rem;
+  max-width: 700px;
+}
+.contact-hero h1 em { font-style: italic; color: var(--gold); }
+.contact-hero p {
+  color: rgba(255,255,255,0.45);
+  font-size: 0.9rem;
+  font-weight: 300;
+}
+.contact-body {
+  padding: 5rem 5vw;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+}
+.contact-info h2 {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 300;
+  margin-bottom: 2.5rem;
+}
+.contact-info-rows { display: flex; flex-direction: column; gap: 0; }
+.contact-info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.contact-info-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(201,166,70,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: var(--gold);
+}
+.contact-info-text label {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+.contact-info-text a, .contact-info-text span {
+  font-size: 0.92rem;
+  color: var(--white);
+  transition: var(--transition);
+  display: block;
+}
+.contact-info-text a:hover { color: var(--gold); }
+.whatsapp-cta {
+  margin-top: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 2rem;
+  background: rgba(37,211,102,0.08);
+  border: 1px solid rgba(37,211,102,0.25);
+  transition: var(--transition);
+  cursor: pointer;
+}
+.whatsapp-cta:hover {
+  background: rgba(37,211,102,0.15);
+  border-color: rgba(37,211,102,0.5);
+}
+.whatsapp-icon {
+  width: 44px;
+  height: 44px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+.whatsapp-text strong {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #25D366;
+  margin-bottom: 0.15rem;
+}
+.whatsapp-text span {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.4);
+  font-weight: 300;
+}
+.contact-map-col h2 {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 300;
+  margin-bottom: 2.5rem;
+}
+.map-frame {
+  width: 100%;
+  height: 320px;
+  border: 1px solid rgba(201,166,70,0.15);
+  overflow: hidden;
+  position: relative;
+  background: rgba(201,166,70,0.03);
+}
+.map-frame iframe {
+  width: 100%;
+  height: 100%;
+  filter: grayscale(100%) invert(90%) contrast(85%);
+  border: none;
+}
+.map-overlay-label {
+  position: absolute;
+  bottom: 1rem; left: 1rem;
+  background: rgba(11,11,11,0.9);
+  border: 1px solid rgba(201,166,70,0.2);
+  padding: 0.5rem 0.9rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+.contact-form-section {
+  grid-column: 1 / -1;
+  border-top: 1px solid rgba(201,166,70,0.08);
+  padding-top: 4rem;
+}
+.contact-form-section h2 {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 300;
+  margin-bottom: 2.5rem;
+}
+.contact-form-section h2 em { font-style: italic; color: var(--gold); }
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  max-width: 700px;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.form-group.full { grid-column: 1 / -1; }
+.form-group label {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+.form-group input,
+.form-group textarea {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  color: var(--white);
+  padding: 0.75rem 0;
+  font-size: 0.88rem;
+  font-family: var(--font-body);
+  font-weight: 300;
+  outline: none;
+  transition: var(--transition);
+  resize: none;
+}
+html[lang="ar"] .form-group input,
+html[lang="ar"] .form-group textarea {
+  font-family: var(--font-arabic);
+  text-align: right;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  border-bottom-color: var(--gold);
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(255,255,255,0.2);
+}
+.form-submit {
+  margin-top: 2rem;
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer {
+  border-top: 1px solid rgba(201,166,70,0.1);
+  padding: 3.5rem 5vw;
+}
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.footer-brand {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+.footer-brand span { color: var(--gold); }
+.footer-copy {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 0.08em;
+}
+.footer-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+.footer-links a {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  transition: var(--transition);
+}
+.footer-links a:hover { color: var(--gold); }
+
+/* ═══════════════════════════════════════════
+   MOBILE NAV DRAWER
+═══════════════════════════════════════════ */
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  background: rgba(11,11,11,0.98);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  transform: translateX(100%);
+  transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.mobile-nav.open { transform: translateX(0); }
+.mobile-nav a {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.6);
+  transition: var(--transition);
+}
+.mobile-nav a:hover { color: var(--gold); }
+.mobile-nav .close-btn {
+  position: absolute;
+  top: 1.5rem; right: 2rem;
+  font-size: 1.5rem;
+  color: rgba(255,255,255,0.4);
+  cursor: pointer;
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .hero-ornament { display: none; }
+  .trust-grid { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+  .about-inner {
+    flex-direction: column;
+    gap: 3rem;
+  }
+  html[lang="ar"] .about-inner { flex-direction: column; }
+  .about-photo-col { flex: none; width: 100%; }
+  .about-photo-frame { width: 100%; max-width: 360px; }
+  .contact-body {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .contact-form-section { grid-column: 1; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-group.full { grid-column: 1; }
+  .footer-inner { flex-direction: column; text-align: center; }
+  .about-values { grid-template-columns: 1fr; }
+}
+
+/* ═══════════════════════════════════════════
+   UTILITIES / ICONS (SVG inline)
+═══════════════════════════════════════════ */
+.icon { display: inline-block; line-height: 1; vertical-align: middle; }
+</style>
+</head>
+<body>
+
+<!-- MOBILE NAV DRAWER -->
+<nav class="mobile-nav" id="mobileNav">
+  <button class="close-btn" onclick="closeMobileNav()">✕</button>
+  <a href="#" onclick="navigate('home');closeMobileNav();" data-fr="Accueil" data-ar="الرئيسية">Accueil</a>
+  <a href="#" onclick="navigate('services');closeMobileNav();" data-fr="Services" data-ar="الخدمات">Services</a>
+  <a href="#" onclick="navigate('about');closeMobileNav();" data-fr="À propos" data-ar="حولنا">À propos</a>
+  <a href="#" onclick="navigate('contact');closeMobileNav();" data-fr="Contact" data-ar="التواصل">Contact</a>
+</nav>
+
+<!-- NAVBAR -->
+<header class="navbar" id="navbar">
+  <div class="nav-brand" onclick="navigate('home')" style="cursor:pointer">
+    <span>Ettahiri</span> Avocat
+  </div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="navigate('home')" data-fr="Accueil" data-ar="الرئيسية">Accueil</a></li>
+    <li><a href="#" onclick="navigate('services')" data-fr="Services" data-ar="الخدمات">Services</a></li>
+    <li><a href="#" onclick="navigate('about')" data-fr="À propos" data-ar="حولنا">À propos</a></li>
+    <li><a href="#" onclick="navigate('contact')" data-fr="Contact" data-ar="التواصل">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-switcher">
+      <button class="lang-btn active" id="btnFR" onclick="setLang('fr')">FR</button>
+      <span class="lang-divider">|</span>
+      <button class="lang-btn" id="btnAR" onclick="setLang('ar')">AR</button>
+    </div>
+    <a href="#" class="nav-cta" onclick="navigate('contact')" data-fr="Prendre contact" data-ar="تواصل معنا">Prendre contact</a>
+    <div class="hamburger" onclick="openMobileNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════
+     HOME PAGE
+═══════════════════════════════════════════ -->
+<main class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-ornament"></div>
+    <div class="hero-content">
+      <div class="hero-label">
+        <span data-fr="Avocat – Tanger, Maroc" data-ar="محامي – طنجة، المغرب">Avocat – Tanger, Maroc</span>
+      </div>
+      <h1 data-fr="Abdelaziz <em>Ettahiri</em>" data-ar="عبد العزيز <em>الطاهري</em>">Abdelaziz <em>Ettahiri</em></h1>
+      <p class="hero-subtitle" data-fr="Avocat à Tanger – Conseil &amp; Défense juridique avec professionnalisme et confidentialité." data-ar="محامي في طنجة – استشارة ودفاع قانوني باحترافية وسرية تامة.">Avocat à Tanger – Conseil &amp; Défense juridique avec professionnalisme et confidentialité.</p>
+      <div class="hero-buttons">
+        <a href="tel:+212000000000" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.63a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+          <span data-fr="Appeler" data-ar="اتصال">Appeler</span>
+        </a>
+        <a href="https://wa.me/212000000000" class="btn-primary btn-whatsapp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.945 0C5.352 0 0 5.345 0 11.93c0 2.1.549 4.123 1.595 5.9L0 24l6.335-1.57a12.007 12.007 0 005.61 1.393h.005C18.543 23.823 24 18.478 24 11.893 24 5.352 18.543 0 11.945 0zm0 21.823a9.923 9.923 0 01-5.056-1.382l-.362-.215-3.759.931.994-3.641-.237-.376a9.846 9.846 0 01-1.51-5.307c0-5.438 4.433-9.863 9.875-9.863 5.438 0 9.87 4.425 9.87 9.863 0 5.443-4.432 9.99-9.815 9.99z"/></svg>
+          <span data-fr="WhatsApp" data-ar="واتساب">WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <section class="trust-bar">
+    <div class="trust-grid">
+      <div class="trust-item reveal">
+        <div class="trust-icon">🔒</div>
+        <div>
+          <h4 data-fr="Confidentialité" data-ar="سرية تامة">Confidentialité</h4>
+          <p data-fr="Vos affaires juridiques traitées avec une discrétion absolue et un respect total de votre vie privée." data-ar="تُعالَج قضاياكم القانونية بسرية مطلقة واحترام تام لخصوصيتكم.">Vos affaires juridiques traitées avec une discrétion absolue et un respect total de votre vie privée.</p>
+        </div>
+      </div>
+      <div class="trust-item reveal">
+        <div class="trust-icon">⚖️</div>
+        <div>
+          <h4 data-fr="Expertise juridique" data-ar="خبرة قانونية">Expertise juridique</h4>
+          <p data-fr="Une maîtrise approfondie du droit marocain pour défendre vos intérêts avec rigueur et précision." data-ar="إتقان معمّق للقانون المغربي للدفاع عن مصالحكم بصرامة ودقة.">Une maîtrise approfondie du droit marocain pour défendre vos intérêts avec rigueur et précision.</p>
+        </div>
+      </div>
+      <div class="trust-item reveal">
+        <div class="trust-icon">📞</div>
+        <div>
+          <h4 data-fr="Disponibilité" data-ar="التوفر والاستجابة">Disponibilité</h4>
+          <p data-fr="Un accompagnement réactif à chaque étape de votre dossier, toujours accessible pour répondre à vos questions." data-ar="مرافقة فورية في كل مرحلة من مراحل ملفكم، متاح دائمًا للإجابة على تساؤلاتكم.">Un accompagnement réactif à chaque étape de votre dossier, toujours accessible pour répondre à vos questions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALL TO ACTION STRIP -->
+  <section class="section" style="padding: 5rem 5vw; background: rgba(201,166,70,0.04); border-top: 1px solid rgba(201,166,70,0.08);">
+    <div class="section-inner" style="display:flex; align-items:center; justify-content:space-between; gap:2rem; flex-wrap:wrap;">
+      <div>
+        <p class="section-label" data-fr="Consultation" data-ar="استشارة">Consultation</p>
+        <h2 style="font-family: var(--font-serif); font-size: clamp(1.6rem,3vw,2.4rem); font-weight:300; max-width:480px;" data-fr="Besoin d'un conseil juridique à <em style='font-style:italic;color:var(--gold)'>Tanger</em>?" data-ar="هل تحتاج إلى استشارة قانونية في <em style='font-style:normal;color:var(--gold)'>طنجة</em>؟">Besoin d'un conseil juridique à <em style="font-style:italic;color:var(--gold)">Tanger</em>?</h2>
+      </div>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <a href="#" class="btn-primary" onclick="navigate('contact')">
+          <span data-fr="Prendre rendez-vous" data-ar="حجز موعد">Prendre rendez-vous</span>
+        </a>
+        <a href="https://wa.me/212000000000" class="btn-secondary">
+          <span data-fr="WhatsApp direct" data-ar="واتساب مباشر">WhatsApp direct</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand" data-fr="<span>Ettahiri</span> Avocat – Tanger" data-ar="<span>الطاهري</span> محامٍ – طنجة"><span>Ettahiri</span> Avocat – Tanger</div>
+      <p class="footer-copy" data-fr="© 2025 Abdelaziz Ettahiri. Tous droits réservés." data-ar="© 2025 عبد العزيز الطاهري. جميع الحقوق محفوظة.">© 2025 Abdelaziz Ettahiri. Tous droits réservés.</p>
+      <ul class="footer-links">
+        <li><a href="#" onclick="navigate('services')" data-fr="Services" data-ar="الخدمات">Services</a></li>
+        <li><a href="#" onclick="navigate('about')" data-fr="À propos" data-ar="حولنا">À propos</a></li>
+        <li><a href="#" onclick="navigate('contact')" data-fr="Contact" data-ar="التواصل">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+</main>
+
+<!-- ═══════════════════════════════════════════
+     SERVICES PAGE
+═══════════════════════════════════════════ -->
+<main class="page services-page" id="page-services">
+  <section class="services-hero">
+    <p class="section-label" data-fr="Domaines d'intervention" data-ar="مجالات التدخل">Domaines d'intervention</p>
+    <h1 data-fr="Nos <em style='font-style:italic;color:var(--gold)'>Services</em>" data-ar="<em style='font-style:normal;color:var(--gold)'>خدماتنا</em> القانونية">Nos <em style="font-style:italic;color:var(--gold)">Services</em></h1>
+    <p data-fr="Un accompagnement juridique complet et personnalisé pour particuliers et entreprises." data-ar="مرافقة قانونية شاملة ومخصصة للأفراد والشركات.">Un accompagnement juridique complet et personnalisé pour particuliers et entreprises.</p>
+  </section>
+
+  <section class="section" style="padding-top:4rem;">
+    <div class="section-inner">
+      <div class="services-grid">
+        <!-- Card 1 -->
+        <div class="service-card reveal">
+          <span class="service-number">01</span>
+          <span class="service-icon">⚖️</span>
+          <h3 data-fr="Droit civil" data-ar="القانون المدني">Droit civil</h3>
+          <p data-fr="Gestion de contrats, litiges entre particuliers, successions, divorces, et droit de la famille. Une protection complète de vos droits civils." data-ar="إدارة العقود، النزاعات بين الأفراد، الإرث، الطلاق، وقانون الأسرة. حماية شاملة لحقوقكم المدنية.">Gestion de contrats, litiges entre particuliers, successions, divorces, et droit de la famille. Une protection complète de vos droits civils.</p>
+          <span class="service-arrow" data-fr="En savoir plus →" data-ar="← اعرف المزيد">En savoir plus →</span>
+        </div>
+        <!-- Card 2 -->
+        <div class="service-card reveal">
+          <span class="service-number">02</span>
+          <span class="service-icon">🔏</span>
+          <h3 data-fr="Droit pénal" data-ar="القانون الجنائي">Droit pénal</h3>
+          <p data-fr="Défense pénale rigoureuse, assistance aux gardes à vue, représentation devant les tribunaux correctionnels et criminels." data-ar="دفاع جنائي صارم، مساعدة أثناء الاحتجاز، تمثيل أمام المحاكم الجنحية والجنائية.">Défense pénale rigoureuse, assistance aux gardes à vue, représentation devant les tribunaux correctionnels et criminels.</p>
+          <span class="service-arrow" data-fr="En savoir plus →" data-ar="← اعرف المزيد">En savoir plus →</span>
+        </div>
+        <!-- Card 3 -->
+        <div class="service-card reveal">
+          <span class="service-number">03</span>
+          <span class="service-icon">🏢</span>
+          <h3 data-fr="Droit des affaires" data-ar="قانون الأعمال">Droit des affaires</h3>
+          <p data-fr="Constitution de sociétés, rédaction de contrats commerciaux, contentieux commercial, accompagnement des entrepreneurs et PME." data-ar="تأسيس الشركات، صياغة العقود التجارية، النزاعات التجارية، مرافقة المقاولين والمؤسسات الصغيرة والمتوسطة.">Constitution de sociétés, rédaction de contrats commerciaux, contentieux commercial, accompagnement des entrepreneurs et PME.</p>
+          <span class="service-arrow" data-fr="En savoir plus →" data-ar="← اعرف المزيد">En savoir plus →</span>
+        </div>
+        <!-- Card 4 -->
+        <div class="service-card reveal">
+          <span class="service-number">04</span>
+          <span class="service-icon">🤝</span>
+          <h3 data-fr="Litiges & Médiation" data-ar="النزاعات والوساطة">Litiges &amp; Médiation</h3>
+          <p data-fr="Résolution de conflits par voie judiciaire ou amiable. Négociation, médiation et procédures arbitrales pour préserver vos intérêts." data-ar="حل النزاعات قضائيًا أو وديًا. التفاوض والوساطة والإجراءات التحكيمية للحفاظ على مصالحكم.">Résolution de conflits par voie judiciaire ou amiable. Négociation, médiation et procédures arbitrales pour préserver vos intérêts.</p>
+          <span class="service-arrow" data-fr="En savoir plus →" data-ar="← اعرف المزيد">En savoir plus →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding: 4rem 5vw; text-align:center; border-top: 1px solid rgba(201,166,70,0.08);">
+    <p style="font-size:0.8rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem;" data-fr="Consultation gratuite" data-ar="استشارة مجانية">Consultation gratuite</p>
+    <h2 style="font-family:var(--font-serif); font-size:clamp(1.5rem,3vw,2.2rem); font-weight:300; margin-bottom:2rem;" data-fr="Discutons de votre situation juridique" data-ar="لنتحدث عن وضعكم القانوني">Discutons de votre situation juridique</h2>
+    <a href="#" class="btn-primary" onclick="navigate('contact')" style="display:inline-flex;">
+      <span data-fr="Contacter Maître Ettahiri" data-ar="التواصل مع الأستاذ الطاهري">Contacter Maître Ettahiri</span>
+    </a>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand" data-fr="<span>Ettahiri</span> Avocat – Tanger" data-ar="<span>الطاهري</span> محامٍ – طنجة"><span>Ettahiri</span> Avocat – Tanger</div>
+      <p class="footer-copy" data-fr="© 2025 Abdelaziz Ettahiri. Tous droits réservés." data-ar="© 2025 عبد العزيز الطاهري. جميع الحقوق محفوظة.">© 2025 Abdelaziz Ettahiri. Tous droits réservés.</p>
+      <ul class="footer-links">
+        <li><a href="#" onclick="navigate('home')" data-fr="Accueil" data-ar="الرئيسية">Accueil</a></li>
+        <li><a href="#" onclick="navigate('about')" data-fr="À propos" data-ar="حولنا">À propos</a></li>
+        <li><a href="#" onclick="navigate('contact')" data-fr="Contact" data-ar="التواصل">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+</main>
+
+<!-- ═══════════════════════════════════════════
+     ABOUT PAGE
+═══════════════════════════════════════════ -->
+<main class="page about-page" id="page-about">
+  <div class="about-hero">
+    <div class="about-inner">
+      <div class="about-photo-col reveal">
+        <div class="about-photo-frame">
+          <div class="photo-placeholder">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="30" cy="20" r="12" stroke="rgba(201,166,70,0.4)" stroke-width="1.5"/>
+              <path d="M8 52c0-12.15 9.85-22 22-22s22 9.85 22 22" stroke="rgba(201,166,70,0.4)" stroke-width="1.5"/>
+            </svg>
+            <span data-fr="Photo professionnelle" data-ar="صورة احترافية">Photo professionnelle</span>
+          </div>
+          <div class="about-badge" data-fr="Avocat – Tanger" data-ar="محامٍ – طنجة">Avocat – Tanger</div>
+        </div>
+      </div>
+      <div class="about-text-col">
+        <span class="section-label" data-fr="À propos" data-ar="حولنا">À propos</span>
+        <h1 data-fr="Abdelaziz <em>Ettahiri</em>" data-ar="عبد العزيز <em>الطاهري</em>">Abdelaziz <em>Ettahiri</em></h1>
+        <p class="about-title-sub" data-fr="Avocat au Barreau de Tanger" data-ar="محامٍ لدى هيئة المحامين بطنجة">Avocat au Barreau de Tanger</p>
+        <div class="about-divider"></div>
+        <p data-fr="Avocat basé à Tanger, Maître Ettahiri offre des services juridiques avec professionnalisme et confidentialité. Fort d'une expertise approfondie en droit marocain, il accompagne particuliers et entreprises dans la défense de leurs droits et la résolution de leurs litiges." data-ar="محامٍ مقيم في طنجة، يقدم الأستاذ الطاهري خدمات قانونية باحترافية وسرية تامة. بفضل خبرته العميقة في القانون المغربي، يرافق الأفراد والشركات في الدفاع عن حقوقهم وحل نزاعاتهم.">Avocat basé à Tanger, Maître Ettahiri offre des services juridiques avec professionnalisme et confidentialité. Fort d'une expertise approfondie en droit marocain, il accompagne particuliers et entreprises dans la défense de leurs droits et la résolution de leurs litiges.</p>
+        <p data-fr="Avec une approche rigoureuse et humaine, il s'engage à fournir un conseil juridique clair, accessible et adapté à chaque situation, en plaçant toujours les intérêts de ses clients au premier plan." data-ar="بنهج صارم وإنساني، يلتزم بتقديم استشارة قانونية واضحة وميسرة ومتكيفة مع كل حالة، مع وضع مصالح موكليه في المقام الأول.">Avec une approche rigoureuse et humaine, il s'engage à fournir un conseil juridique clair, accessible et adapté à chaque situation, en plaçant toujours les intérêts de ses clients au premier plan.</p>
+        <div class="about-values">
+          <div class="value-item">
+            <h4 data-fr="Intégrité" data-ar="النزاهة">Intégrité</h4>
+            <p data-fr="Une éthique professionnelle irréprochable." data-ar="أخلاقيات مهنية لا تشوبها شائبة.">Une éthique professionnelle irréprochable.</p>
+          </div>
+          <div class="value-item">
+            <h4 data-fr="Rigueur" data-ar="الصرامة">Rigueur</h4>
+            <p data-fr="Une analyse précise de chaque dossier." data-ar="تحليل دقيق لكل ملف.">Une analyse précise de chaque dossier.</p>
+          </div>
+          <div class="value-item">
+            <h4 data-fr="Proximité" data-ar="القرب">Proximité</h4>
+            <p data-fr="Un suivi personnalisé et humain." data-ar="متابعة شخصية وإنسانية.">Un suivi personnalisé et humain.</p>
+          </div>
+          <div class="value-item">
+            <h4 data-fr="Efficacité" data-ar="الفعالية">Efficacité</h4>
+            <p data-fr="Des résultats concrets pour vos affaires." data-ar="نتائج ملموسة لقضاياكم.">Des résultats concrets pour vos affaires.</p>
+          </div>
+        </div>
+        <div style="margin-top:2.5rem;">
+          <a href="#" class="btn-primary" onclick="navigate('contact')">
+            <span data-fr="Prendre rendez-vous" data-ar="حجز موعد">Prendre rendez-vous</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand" data-fr="<span>Ettahiri</span> Avocat – Tanger" data-ar="<span>الطاهري</span> محامٍ – طنجة"><span>Ettahiri</span> Avocat – Tanger</div>
+      <p class="footer-copy" data-fr="© 2025 Abdelaziz Ettahiri. Tous droits réservés." data-ar="© 2025 عبد العزيز الطاهري. جميع الحقوق محفوظة.">© 2025 Abdelaziz Ettahiri. Tous droits réservés.</p>
+      <ul class="footer-links">
+        <li><a href="#" onclick="navigate('home')" data-fr="Accueil" data-ar="الرئيسية">Accueil</a></li>
+        <li><a href="#" onclick="navigate('services')" data-fr="Services" data-ar="الخدمات">Services</a></li>
+        <li><a href="#" onclick="navigate('contact')" data-fr="Contact" data-ar="التواصل">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+</main>
+
+<!-- ═══════════════════════════════════════════
+     CONTACT PAGE
+═══════════════════════════════════════════ -->
+<main class="page contact-page" id="page-contact">
+  <section class="contact-hero">
+    <p class="section-label" data-fr="Nous contacter" data-ar="تواصل معنا">Nous contacter</p>
+    <h1 data-fr="Parlons de <em>votre</em> affaire" data-ar="لنتحدث عن <em>قضيتكم</em>">Parlons de <em>votre</em> affaire</h1>
+    <p data-fr="Disponible du lundi au vendredi. Réponse garantie sous 24h." data-ar="متاح من الاثنين إلى الجمعة. رد مضمون خلال 24 ساعة.">Disponible du lundi au vendredi. Réponse garantie sous 24h.</p>
+  </section>
+
+  <div class="contact-body">
+    <!-- INFO -->
+    <div class="contact-info">
+      <h2 data-fr="Informations de contact" data-ar="معلومات التواصل">Informations de contact</h2>
+      <div class="contact-info-rows">
+        <div class="contact-info-row">
+          <div class="contact-info-icon">📞</div>
+          <div class="contact-info-text">
+            <label data-fr="Téléphone" data-ar="الهاتف">Téléphone</label>
+            <a href="tel:+212000000000">+212 000 000 000</a>
+          </div>
+        </div>
+        <div class="contact-info-row">
+          <div class="contact-info-icon">✉️</div>
+          <div class="contact-info-text">
+            <label data-fr="Email" data-ar="البريد الإلكتروني">Email</label>
+            <a href="mailto:contact@ettahiri-avocat.ma">contact@ettahiri-avocat.ma</a>
+          </div>
+        </div>
+        <div class="contact-info-row">
+          <div class="contact-info-icon">📍</div>
+          <div class="contact-info-text">
+            <label data-fr="Adresse" data-ar="العنوان">Adresse</label>
+            <span data-fr="Tanger, Maroc" data-ar="طنجة، المغرب">Tanger, Maroc</span>
+          </div>
+        </div>
+        <div class="contact-info-row">
+          <div class="contact-info-icon">🕐</div>
+          <div class="contact-info-text">
+            <label data-fr="Horaires" data-ar="ساعات العمل">Horaires</label>
+            <span data-fr="Lun – Ven : 9h00 – 18h00" data-ar="الاثنين – الجمعة: 9:00 – 18:00">Lun – Ven : 9h00 – 18h00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- WHATSAPP CTA -->
+      <a href="https://wa.me/212000000000" class="whatsapp-cta">
+        <div class="whatsapp-icon">💬</div>
+        <div class="whatsapp-text">
+          <strong data-fr="Envoyer un message WhatsApp" data-ar="أرسل رسالة واتساب">Envoyer un message WhatsApp</strong>
+          <span data-fr="Réponse rapide garantie" data-ar="رد سريع مضمون">Réponse rapide garantie</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- MAP -->
+    <div class="contact-map-col">
+      <h2 data-fr="Notre localisation" data-ar="موقعنا">Notre localisation</h2>
+      <div class="map-frame">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d102760.74540726684!2d-5.926048!3d35.7671!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd0b875cf0a94b:0xef48c7c73a5ef54!2sTanger!5e0!3m2!1sfr!2sma!4v1234567890"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+        <div class="map-overlay-label" data-fr="📍 Tanger, Maroc" data-ar="📍 طنجة، المغرب">📍 Tanger, Maroc</div>
+      </div>
+      <div style="margin-top:2rem; padding:1.5rem; border:1px solid rgba(201,166,70,0.12); background:rgba(201,166,70,0.03);">
+        <p style="font-size:0.78rem; color:rgba(255,255,255,0.4); font-weight:300;" data-fr="Pour toute urgence juridique, appelez directement ou contactez via WhatsApp pour une réponse immédiate." data-ar="لأي طارئ قانوني، اتصلوا مباشرةً أو تواصلوا عبر واتساب للحصول على رد فوري.">Pour toute urgence juridique, appelez directement ou contactez via WhatsApp pour une réponse immédiate.</p>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="contact-form-section">
+      <h2 data-fr="Envoyez un <em>message</em>" data-ar="أرسل <em>رسالة</em>">Envoyez un <em>message</em></h2>
+      <div class="form-grid">
+        <div class="form-group">
+          <label data-fr="Prénom & Nom" data-ar="الاسم الكامل">Prénom & Nom</label>
+          <input type="text" placeholder="Ahmed Bensalem" />
+        </div>
+        <div class="form-group">
+          <label data-fr="Téléphone" data-ar="الهاتف">Téléphone</label>
+          <input type="tel" placeholder="+212 6XX XXX XXX" />
+        </div>
+        <div class="form-group">
+          <label data-fr="Email" data-ar="البريد الإلكتروني">Email</label>
+          <input type="email" placeholder="votre@email.com" />
+        </div>
+        <div class="form-group">
+          <label data-fr="Type de dossier" data-ar="نوع الملف">Type de dossier</label>
+          <input type="text" data-fr-placeholder="Droit civil, pénal, affaires…" data-ar-placeholder="قانون مدني، جنائي، أعمال…" placeholder="Droit civil, pénal, affaires…" />
+        </div>
+        <div class="form-group full">
+          <label data-fr="Votre message" data-ar="رسالتكم">Votre message</label>
+          <textarea rows="4" placeholder="Décrivez brièvement votre situation juridique…"></textarea>
+        </div>
+      </div>
+      <div class="form-submit">
+        <button class="btn-primary" type="button">
+          <span data-fr="Envoyer le message" data-ar="إرسال الرسالة">Envoyer le message</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand" data-fr="<span>Ettahiri</span> Avocat – Tanger" data-ar="<span>الطاهري</span> محامٍ – طنجة"><span>Ettahiri</span> Avocat – Tanger</div>
+      <p class="footer-copy" data-fr="© 2025 Abdelaziz Ettahiri. Tous droits réservés." data-ar="© 2025 عبد العزيز الطاهري. جميع الحقوق محفوظة.">© 2025 Abdelaziz Ettahiri. Tous droits réservés.</p>
+      <ul class="footer-links">
+        <li><a href="#" onclick="navigate('home')" data-fr="Accueil" data-ar="الرئيسية">Accueil</a></li>
+        <li><a href="#" onclick="navigate('services')" data-fr="Services" data-ar="الخدمات">Services</a></li>
+        <li><a href="#" onclick="navigate('about')" data-fr="À propos" data-ar="حولنا">À propos</a></li>
+      </ul>
+    </div>
+  </footer>
+</main>
+
+<script>
+/* ═══════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════ */
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + page);
+  if (target) {
+    target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(observeReveal, 100);
+  }
+  return false;
+}
+
+function openMobileNav() {
+  document.getElementById('mobileNav').classList.add('open');
+}
+function closeMobileNav() {
+  document.getElementById('mobileNav').classList.remove('open');
+}
+
+/* ═══════════════════════════════════════════
+   LANGUAGE SWITCHER
+═══════════════════════════════════════════ */
+let currentLang = 'fr';
+
+function setLang(lang) {
+  currentLang = lang;
+  const html = document.documentElement;
+  html.setAttribute('lang', lang);
+  html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+  // Update buttons
+  document.getElementById('btnFR').classList.toggle('active', lang === 'fr');
+  document.getElementById('btnAR').classList.toggle('active', lang === 'ar');
+
+  // Update nav brand
+  const navBrand = document.querySelector('.nav-brand');
+  if (lang === 'ar') {
+    navBrand.innerHTML = '<span>الطاهري</span> محامٍ';
+  } else {
+    navBrand.innerHTML = '<span>Ettahiri</span> Avocat';
+  }
+
+  // Update all data-fr / data-ar elements
+  document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+    const val = el.getAttribute('data-' + lang);
+    if (val) el.innerHTML = val;
+  });
+
+  // Update placeholders
+  document.querySelectorAll('[data-' + lang + '-placeholder]').forEach(el => {
+    const val = el.getAttribute('data-' + lang + '-placeholder');
+    if (val) el.setAttribute('placeholder', val);
+  });
+
+  // Update contact info textarea placeholder
+  const textarea = document.querySelector('.contact-form-section textarea');
+  if (textarea) {
+    textarea.placeholder = lang === 'ar'
+      ? 'صفوا وضعكم القانوني باختصار…'
+      : 'Décrivez brièvement votre situation juridique…';
+  }
+
+  // Fix HTML title attrs for nav links
+  const navData = {
+    fr: { home: 'Accueil', services: 'Services', about: 'À propos', contact: 'Contact' },
+    ar: { home: 'الرئيسية', services: 'الخدمات', about: 'حولنا', contact: 'التواصل' }
+  };
+}
+
+/* ═══════════════════════════════════════════
+   SCROLL → NAVBAR
+═══════════════════════════════════════════ */
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+});
+document.getElementById('navbar').classList.add('scrolled'); // always styled
+
+/* ═══════════════════════════════════════════
+   REVEAL ON SCROLL
+═══════════════════════════════════════════ */
+function observeReveal() {
+  const elements = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 100);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  elements.forEach(el => io.observe(el));
+}
+observeReveal();
+
+// Auto-start scrolled class
+window.dispatchEvent(new Event('scroll'));
+</script>
+</body>
+</html>
